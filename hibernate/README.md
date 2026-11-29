@@ -1,32 +1,36 @@
 # Hibernate — Practical ORM Learning Track
 
-A practical track for learning Hibernate ORM with Spring Boot, Jakarta Persistence (JPA), and SQL inspection. Examples are original learning alternatives and use the repository's shared booking database where appropriate. No employer/client source code is included.
+Learn Hibernate by running small examples against the repository's MariaDB bookings table and inspecting the SQL.
 
 ## Modules
 
-1. [Module 01 — ORM, setup & entity mapping](./module-01/README.md) — ORM trade-offs, JPA/Hibernate/Spring roles, configuration, entity mapping, CRUD, schema management.
-2. [Module 02 — Persistence context & entity lifecycle](./module-02/README.md) — EntityManager, managed state, identity map, transient/managed/detached/removed, merge.
-3. [Module 03 — Transactions, dirty checking & flush](./module-03/README.md) — transaction boundaries, @Transactional, write-behind, flush vs commit.
+1. [Mapping and CRUD](./module-01/README.md) — map an entity, insert, read, update and delete.
+2. [Persistence context and entity lifecycle](./module-02/README.md) — managed vs detached state, identity, detach and merge.
+3. [Dirty checking, flush and rollback](./module-03/README.md) — observe SQL timing and transaction outcomes.
 
-## Shared lab domain
+## Run the examples
 
-The existing lab schema includes `bookings(id, customer_name, amount)`. This small domain is used to illustrate mappings and persistence behavior. The shared MariaDB container and root environment configuration are described in the repository's [root README](../README.md).
+From the repository root:
 
-## Learning approach
+```bash
+cp .env.example .env
+docker compose up -d
+mvn -pl hibernate -am compile
+mvn -pl hibernate exec:java -Dexec.args="1"
+```
 
-- Pair every ORM concept with the SQL/database behavior it affects.
-- Inspect generated SQL; Hibernate does not eliminate the need to understand SQL.
-- Use original examples and safe local data.
-- Avoid destructive schema-generation settings against valuable databases. Prefer migration scripts for schema evolution.
-- Modules are learning notes and exercises, not claims of production implementation or employer-owned work.
+Pass module `2` or `3` to run the other examples. Each module is implemented in the same small entry point so the behavior is easy to compare. The examples use the existing `bookings(id, customer_name, amount)` table; no schema changes are required.
 
-## Prerequisites
+## Requirements
 
-- Java and basic OOP
-- SQL and relational modeling
-- JDBC fundamentals
-- Spring Boot basics and dependency injection
+- Java 17+
+- Maven
+- Docker Compose and the shared MariaDB container
 
-## Status
+## Learning rules
 
-The initial learning modules are documented. Runnable Hibernate examples will be added incrementally and should be verified against the project build before being described as implemented.
+- Always inspect the generated SQL.
+- ORM does not replace SQL, schema design or transaction knowledge.
+- Use migrations for schema changes; do not use Hibernate schema generation against valuable data.
+- Keep examples small and clean up rows they create.
+- All examples are original learning code, not employer/client code.
