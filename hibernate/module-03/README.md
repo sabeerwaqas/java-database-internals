@@ -5,7 +5,7 @@
 ## Run
 
 ```bash
-mvn -pl hibernate exec:java -Dexec.args="3"
+mvn -pl hibernate exec:java -Dexec.mainClass="com.sabeer.database.hibernate.Main" -Dexec.args="3"
 ```
 
 The example creates a temporary row, flushes INSERT and UPDATE, then rolls back both. It leaves the seed data unchanged.
