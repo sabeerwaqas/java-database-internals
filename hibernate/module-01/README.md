@@ -31,7 +31,7 @@ From the repository root:
 ```bash
 docker compose up -d
 mvn -pl hibernate -am compile
-mvn -pl hibernate exec:java -Dexec.args="1"
+mvn -pl hibernate exec:java -Dexec.mainClass="com.sabeer.database.hibernate.Main" -Dexec.args="1"
 ```
 
 Module 01 inserts a temporary booking, reads it, changes its amount, then deletes it. Watch the SQL generated for each step.
