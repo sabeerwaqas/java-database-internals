@@ -11,7 +11,7 @@ Each learning track is kept separate. Java-based tracks have their own Maven pro
 | [JDBC](./jdbc/README.md) | Direct database access using the JDBC API | [jdbc/](./jdbc/) |
 | [SQL & Databases](./sql/README.md) | SQL, joins, constraints, relationships, and schema design | [sql/](./sql/) |
 | [ORM Fundamentals](./orm/README.md) | ORM concepts and persistence behavior | Planned |
-| [Hibernate](./hibernate/README.md) | Hibernate mappings, fetching, and generated SQL | Planned |
+| [Hibernate](./hibernate/README.md) | ORM mapping, entity lifecycle, dirty checking and transactions | [hibernate/](./hibernate/)
 
 ## Repository layout
 
@@ -34,6 +34,9 @@ java-database-internals/
 ├── sql/
 ├── orm/
 └── hibernate/
+    ├── pom.xml
+    ├── src/main/java/com/sabeer/database/hibernate/
+    └── module-01/ ... module-03/
 ```
 
 ## Requirements
@@ -84,11 +87,15 @@ Each Java learning track owns its own Maven project and entry points. For JDBC M
 ```bash
 mvn -pl jdbc -am compile
 mvn -pl jdbc exec:java -Dexec.mainClass="com.sabeer.database.jdbc.module01.Main"
+
+# Hibernate module 01 (run from the root)
+mvn -pl hibernate -am compile
+mvn -pl hibernate exec:java -Dexec.args="1"
 ```
 
 The JDBC project reads the root `.env` file. Environment variables override values from `.env`. The default database host and port are `localhost:4000`; override them with `DB_HOST` and `DB_PORT` if needed.
 
-See the [JDBC track README](./jdbc/README.md) for module-specific commands.
+See the [JDBC track README](./jdbc/README.md) and [Hibernate track README](./hibernate/README.md) for module-specific commands.
 
 ## Stop the database
 
