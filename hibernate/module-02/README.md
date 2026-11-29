@@ -14,7 +14,7 @@
 ## Run
 
 ```bash
-mvn -pl hibernate exec:java -Dexec.args="2"
+mvn -pl hibernate exec:java -Dexec.mainClass="com.sabeer.database.hibernate.Main" -Dexec.args="2"
 ```
 
 The example creates its own temporary booking, checks identity, detaches it, changes the detached object, merges it, then deletes the demo row.
