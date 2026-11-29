@@ -13,7 +13,6 @@ public final class HibernateConfig {
         Configuration configuration = new Configuration()
                 .addAnnotatedClass(Booking.class)
                 .setProperty("hibernate.connection.driver_class", "org.mariadb.jdbc.Driver")
-                .setProperty("hibernate.connection.url", value("DB_HOST", "localhost") + ":" + value("DB_PORT", "4000"))
                 .setProperty("hibernate.connection.username", required("MARIADB_USER"))
                 .setProperty("hibernate.connection.password", required("MARIADB_PASSWORD"))
                 .setProperty("hibernate.dialect", "org.hibernate.dialect.MariaDBDialect")
