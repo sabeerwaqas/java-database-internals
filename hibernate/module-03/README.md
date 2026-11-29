@@ -8,7 +8,7 @@
 mvn -pl hibernate exec:java -Dexec.args="3"
 ```
 
-The example loads booking ID 1, changes its amount, explicitly flushes the UPDATE, and rolls back. The database value should remain unchanged.
+The example creates a temporary row, flushes INSERT and UPDATE, then rolls back both. It leaves the seed data unchanged.
 
 ## Dirty checking
 
