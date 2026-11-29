@@ -16,7 +16,7 @@ From the repository root:
 cp .env.example .env
 docker compose up -d
 mvn -pl hibernate -am compile
-mvn -pl hibernate exec:java -Dexec.args="1"
+mvn -pl hibernate exec:java -Dexec.mainClass="com.sabeer.database.hibernate.Main" -Dexec.args="1"
 ```
 
 Pass module `2` or `3` to run the other examples. Each module is implemented in the same small entry point so the behavior is easy to compare. The examples use the existing `bookings(id, customer_name, amount)` table; no schema changes are required.
