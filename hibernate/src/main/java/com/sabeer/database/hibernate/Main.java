@@ -77,12 +77,13 @@ public class Main {
     private static void flushAndRollback(SessionFactory factory) {
         try (Session session = factory.openSession()) {
             Transaction tx = session.beginTransaction();
-            Booking booking = session.find(Booking.class, 1L);
-            BigDecimal original = booking.getAmount();
-            booking.setAmount(original.add(new BigDecimal("10.00")));
-            session.flush(); // SQL executes, but transaction is still open
-            tx.rollback(); // flushed update is rolled back
-            System.out.println("Rolled back flushed change for booking 1");
+            Booking booking = new Booking("Rollback Demo", new BigDecimal("125.00"));
+            session.persist(booking);
+            session.flush(); // INSERT executes inside this transaction
+            booking.setAmount(new BigDecimal("150.00"));
+            session.flush(); // UPDATE executes; transaction is still open
+            tx.rollback(); // both flushed operations are rolled back
+            System.out.println("Rolled back demo insert and update");
         }
     }
 }
