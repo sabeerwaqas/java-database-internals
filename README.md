@@ -90,7 +90,7 @@ mvn -pl jdbc exec:java -Dexec.mainClass="com.sabeer.database.jdbc.module01.Main"
 
 # Hibernate module 01 (run from the root)
 mvn -pl hibernate -am compile
-mvn -pl hibernate exec:java -Dexec.args="1"
+mvn -pl hibernate exec:java -Dexec.mainClass="com.sabeer.database.hibernate.Main" -Dexec.args="1"
 ```
 
 The JDBC project reads the root `.env` file. Environment variables override values from `.env`. The default database host and port are `localhost:4000`; override them with `DB_HOST` and `DB_PORT` if needed.
